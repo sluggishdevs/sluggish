@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>$SLUG — Slow and steady wins the race. We took it literally.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4ffdc;--fg:#1d1238;--mut:#5b4c7d;--card:#ffffffcc;--line:#1d123822;--slime:#5fbf00;--pink:#e0309a;--vio:#6a3df0;--ink:#1d1238;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120a2a;--fg:#f6f0ff;--mut:#b5a6dc;--card:#ffffff10;--line:#ffffff1f;--slime:#b6ff3b;--pink:#ff4fb8;--vio:#8f6bff;--ink:#120a2a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#120a2a;--fg:#f6f0ff;--mut:#b5a6dc;--card:#ffffff10;--line:#ffffff1f;--slime:#b6ff3b;--pink:#ff4fb8;--vio:#8f6bff;--ink:#120a2a;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 40vmax at 15% 0,color-mix(in srgb,var(--vio) 35%,transparent),transparent),radial-gradient(50vmax 40vmax at 90% 30%,color-mix(in srgb,var(--pink) 25%,transparent),transparent)}
+h1,h2,h3,.big{font-family:"Bagel Fat One",system-ui,sans-serif;font-weight:400;line-height:1.02;margin:0}
+.w{max-width:1040px;margin:0 auto;padding:0 clamp(18px,5vw,40px)}
+section{padding:clamp(56px,9vw,104px) 0}
+h2{font-size:clamp(34px,6vw,60px);margin-bottom:22px}
+p{margin:0 0 14px;max-width:62ch}.mut{color:var(--mut)}
+.btn{display:inline-block;border:0;cursor:pointer;font:800 16px Figtree;text-decoration:none;color:var(--ink);background:var(--slime);padding:15px 26px;border-radius:18px;box-shadow:0 5px 0 color-mix(in srgb,var(--slime) 55%,#000);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--slime) 55%,#000)}
+.btn.alt{background:var(--card);color:var(--fg);box-shadow:inset 0 0 0 2px var(--line),0 5px 0 var(--line)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}.logo{font:400 26px "Bagel Fat One";color:var(--slime);text-shadow:0 2px 0 var(--vio)}
+nav a{color:var(--fg);text-decoration:none;font-weight:800;font-size:15px;margin-left:20px}
+nav a.xb{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;margin-left:16px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);vertical-align:middle;transition:transform .15s,background .15s,color .15s}
+nav a.xb:hover{transform:translateY(-2px) rotate(-6deg);background:var(--fg);color:var(--bg)}
+.xb svg{width:18px;height:18px;fill:currentColor}
+.btn svg{width:16px;height:16px;fill:currentColor;vertical-align:-2px;margin-right:8px}
+@media(max-width:640px){nav a:not(.xb){display:none}}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.lab{grid-template-columns:1fr}}
+.pan{padding:24px;border-radius:28px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:blur(8px)}
+#lin{width:100%;padding:14px 16px;border-radius:14px;border:0;background:color-mix(in srgb,var(--fg) 8%,transparent);box-shadow:inset 0 0 0 1px var(--line);color:var(--fg);font:600 15px Figtree;margin-top:6px}#lin:focus{outline:0;box-shadow:inset 0 0 0 2px var(--pink)}
+.tag{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:800;font-size:13px;background:var(--slime);color:var(--ink)}
+.bars div{margin-top:10px;font-size:13px;font-weight:600}.bars i{display:block;height:8px;border-radius:9px;background:var(--line);margin-top:4px;overflow:hidden}.bars i b{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--slime));transition:width .6s}
+.tel{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.tel .pan{padding:18px}.tel span{color:var(--mut);font-size:13px;font-weight:800}.tel b{display:block;font:400 30px 'Bagel Fat One'}.tel canvas{width:100%;height:56px;display:block;margin-top:6px}
+.alert{box-shadow:inset 0 0 0 3px #ff3b5c,0 0 36px #ff3b5c66!important}
+input[type=range]{width:100%;accent-color:var(--slime)}.mono{font:600 12px ui-monospace,Menlo,monospace;word-break:break-all;color:var(--mut)}
+#lsv svg{width:100%;max-width:340px;display:block;margin:0 auto 10px}
+.hero{padding:30px 0 0}h1{font-size:clamp(46px,10.5vw,128px);letter-spacing:-.02em;margin:26px 0 20px}
+h1 span{color:var(--slime);text-shadow:0 4px 0 var(--vio),0 0 40px color-mix(in srgb,var(--slime) 50%,transparent)}
+.ca{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:26px}
+.ca code{padding:12px 16px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font:600 13px ui-monospace,Menlo,monospace;word-break:break-all}
+.track{position:relative;height:150px;margin-top:40px;border-bottom:3px dashed var(--line);overflow:hidden}
+.trail{position:absolute;left:0;bottom:-3px;height:14px;border-radius:10px;background:linear-gradient(90deg,transparent,var(--slime) 60%);filter:drop-shadow(0 0 10px var(--slime));animation:tr 60s linear infinite}
+.slug{position:absolute;bottom:2px;left:0;width:210px;animation:cr 60s linear infinite;cursor:pointer}
+.slug svg{width:100%;display:block;transform-origin:bottom left;animation:sq 2.4s ease-in-out infinite}
+@keyframes cr{to{left:calc(100% - 210px)}}@keyframes tr{from{width:0}to{width:calc(100% - 90px)}}
+@keyframes sq{50%{transform:scaleX(1.07) scaleY(.94)}}
+.finish{position:absolute;right:6px;bottom:8px;font-size:34px}
+.odo{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;color:var(--mut);font-weight:600;font-size:14px}.odo b{color:var(--fg)}
+.mq{overflow:hidden;background:var(--slime);color:var(--ink);transform:rotate(-1.5deg);margin:30px -10px;border-block:3px solid var(--ink)}
+.mq div{display:flex;width:max-content;animation:mq 28s linear infinite}.mq span{font:400 24px "Bagel Fat One";padding:12px 22px;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+.story{display:grid;gap:18px;counter-reset:c}
+.ch{padding:26px;border-radius:26px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:blur(8px)}
+.ch:nth-child(even){margin-left:clamp(0px,8vw,90px)}.ch:nth-child(odd){margin-right:clamp(0px,8vw,90px)}
+.ch small{display:block;font-weight:800;color:var(--pink);margin-bottom:6px}.ch h3{font-size:28px;margin-bottom:10px}.ch p{margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.st{padding:24px;border-radius:26px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}.st .big{font-size:44px;color:var(--slime);display:block}.st b{display:block}
+.st:nth-child(2) .big{color:var(--pink)}.st:nth-child(3) .big{color:var(--vio)}
+.road{list-style:none;margin:0;padding:0 0 0 26px;border-left:4px solid var(--slime)}.road li{position:relative;padding:0 0 26px 18px}
+.road li::before{content:"";position:absolute;left:-39px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--slime)}.road li.done::before{background:var(--slime)}
+.road h3{font-size:24px;margin-bottom:4px}.road p{margin:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.steps .ch{margin:0!important}
+details{border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:800;font-size:18px}details p{margin:12px 0 0}
+footer{padding:40px 0 60px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);padding:13px 20px;border-radius:16px;background:var(--fg);color:var(--bg);font-weight:800;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:90vw;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+/* disco mode */
+#ball{position:fixed;top:-8px;left:50%;z-index:60;width:90px;margin-left:-45px;display:none;pointer-events:none}
+#ball i{display:block;width:2px;height:60px;background:var(--fg);margin:0 auto}
+#ball b{display:block;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#9ad 40%,#456 100%),repeating-linear-gradient(0deg,#0003 0 6px,transparent 6px 12px);background-blend-mode:multiply;animation:sp 3s linear infinite;box-shadow:0 0 50px #fff8}
+#beams{position:fixed;inset:-30%;z-index:-1;display:none;background:conic-gradient(from 0deg,#ff4fb855,transparent 12%,#b6ff3b44,transparent 28%,#3aa7ff55,transparent 45%,#ff4fb855,transparent 62%,#8f6bff55,transparent 80%,#b6ff3b44,transparent);animation:sp 7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.disco #ball,.disco #beams{display:block}.disco .slug svg{animation:sq .5s ease-in-out infinite}.disco h1 span{animation:hr 2s linear infinite}@keyframes hr{to{filter:hue-rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.slug{left:40%}.trail{width:40%}}
+</style></head><body>
+<div id="beams"></div><div id="ball"><i></i><b></b></div>
+<div class="w"><nav><span class="logo">$SLUG</span><div><a href="#lore">Lore</a><a href='#slime'>Slimeonomics</a><a href='#lab'>Slug Lab</a><a href="#buy">Buy</a><a href="#faq">FAQ</a><a class="xb" id="xn" href="#" aria-label="Follow $SLUG on X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.2 8.2L23 22h-6.6l-5.2-6.8L5.2 22H2l7.7-8.8L1.5 2h6.7l4.7 6.2L18.9 2zm-1.2 18h1.8L7.3 3.9H5.4L17.7 20z"/></svg></a></div></nav>
+<header class="hero"><h1>Slow and steady wins the race. <span>We took it literally.</span></h1>
+<p class="mut" style="font-size:20px">$SLUG is the memecoin of one very determined slug who has been crawling toward the moon since 2011. He is currently in a garden in Ohio. He is thriving.</p>
+<div class="ca"><a class="btn" href="#buy">Join the slime</a><button class="btn alt" id="cp">Copy contract</button><a class="btn alt" id="xh" href="#"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.2 8.2L23 22h-6.6l-5.2-6.8L5.2 22H2l7.7-8.8L1.5 2h6.7l4.7 6.2L18.9 2zm-1.2 18h1.8L7.3 3.9H5.4L17.7 20z"/></svg>Follow on X</a><code id="ca"></code></div>
+<div class="track" aria-label="A slug slowly crossing the screen"><div class="trail"></div><div class="slug" id="slug" role="button" tabindex="0" aria-label="Turn on disco mode">
+<svg viewBox="0 0 220 100"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8ff7a"/><stop offset="1" stop-color="#6fcf00"/></linearGradient></defs>
+<path d="M8 84C6 52 52 38 104 40c52 2 84 8 98 28 8 12 0 24-18 24H22c-10 0-14-4-14-8z" fill="url(#g)" stroke="#1d1238" stroke-width="4" stroke-linejoin="round"/>
+<ellipse cx="96" cy="56" rx="34" ry="11" fill="#fff" opacity=".28"/><path d="M186 52l8-34M170 48l-4-36" stroke="#1d1238" stroke-width="4" stroke-linecap="round"/>
+<g fill="#fff" stroke="#1d1238" stroke-width="3"><circle cx="195" cy="16" r="9"/><circle cx="165" cy="11" r="9"/></g><g fill="#1d1238"><circle cx="198" cy="17" r="3.5"/><circle cx="168" cy="12" r="3.5"/></g>
+<path d="M156 6h20v9h-20zM186 11h20v9h-20z" fill="#1d1238" opacity=".0"/><path d="M178 74q10 7 20-2" stroke="#1d1238" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div><span class="finish">🌕</span></div>
+<div class="odo"><span>Distance covered while you watched: <b id="mm">0</b> mm</span><span>Click the slug. He’s been waiting for this.</span></div></header></div>
+<div class="mq"><div id="mqi"></div></div>
+<main class="w">
+<section id="lore"><h2>The lore</h2><div class="story">
+<div class="ch"><small>Chapter 1</small><h3>The advice</h3><p>In 2011, a young slug overheard a human tell a child, “slow and steady wins the race.” Every other animal ignored it. The slug wrote it down in slime and treated it as a binding legal contract.</p></div>
+<div class="ch"><small>Chapter 2</small><h3>The race</h3><p>The finish line was a moon. The slug does not own a calendar, so he has no idea it is 384,400 kilometers away. His confidence has never wavered. Neither has his speed, which has never exceeded 3 meters per hour.</p></div>
+<div class="ch"><small>Chapter 3</small><h3>The mirrorball</h3><p>Somewhere near a tomato plant, the slug found a discarded mirrorball. Nobody knows why. He put it on his back and became the first slug to host a disco while commuting. The trail he leaves behind is, by every measure, extremely glittery.</p></div>
+<div class="ch"><small>Chapter 4</small><h3>You, here, now</h3><p>The slug has decided he can’t reach the moon alone, and he’s right, because he is a slug. Hold $SLUG, join the crew, and help him carry the disco one centimeter at a time.</p></div></div></section>
+<section id="slime"><h2>Slimeonomics</h2><div class="stats">
+<div class="st"><span class="big">1B</span><b>Total supply</b><span class="mut">One for every slug thought ever had. There were not many.</span></div>
+<div class="st"><span class="big">0%</span><b>Tax</b><span class="mut">Taxes are for surface people. We’re under a leaf.</span></div>
+<div class="st"><span class="big">0 g</span><b>Salt</b><span class="mut">Salt is banned. Please don’t even look at the shaker.</span></div>
+<div class="st"><span class="big">3 m/h</span><b>Top speed</b><span class="mut">Downhill. With a tailwind. Feeling spiritual.</span></div></div></section>
+<section><h2>Roadmap, in slug time</h2><ul class="road">
+<li class="done"><h3>Phase 1: Leave the cabbage</h3><p>Complete. It took nine months. We were very emotional about it.</p></li>
+<li class="done"><h3>Phase 2: Acquire the mirrorball</h3><p>Complete. Do not ask where it came from.</p></li>
+<li><h3>Phase 3: Cross the patio</h3><p>In progress. Currently at the second tile. Morale is high, humidity is higher.</p></li>
+<li><h3>Phase 4: The moon</h3><p>ETA roughly 14,600 years, assuming no snack breaks. We are packing snacks.</p></li></ul></section>
+<section id='lab'><h2>The Slug Lab</h2><div class='lab'><div class='pan'><h3>Hatch your slug</h3><p class='mut'>Every wallet hatches a different slug, generated from a SHA-256 hash of the address. Connect Phantom or type any name.</p><input id='lin' placeholder='Wallet address or any name' maxlength='64' aria-label='Wallet address or name'><div class='ca'><button class='btn' id='lgo'>Hatch slug</button><button class='btn alt' id='lcw'>Connect Phantom</button></div><p class='mono' style='margin-top:18px'>Signing a Slime Pass is a free off-chain message. It never moves funds or approves anything.</p></div><div class='pan'><div id='lsv'></div><h3 id='lnm'></h3><p style='margin:8px 0'><span class='tag' id='lrt'></span> <span class='mut' id='lac'></span></p><div class='bars' id='lbr'></div><div class='ca'><button class='btn alt' id='lsg'>Sign Slime Pass</button><a class='btn alt' id='lsh' target='_blank' rel='noopener'>Share on X</a></div><p class='mono' id='lps'></p></div></div><h3 style='margin:40px 0 14px'>Live slug telemetry</h3><div class='tel'><div class='pan' id='tsp'><span>Speed</span><b></b><canvas></canvas></div><div class='pan' id='thu'><span>Humidity</span><b></b><canvas></canvas></div><div class='pan' id='tsa'><span>Distance to nearest salt</span><b></b><canvas></canvas></div></div><p class='mut' id='tst' style='margin-top:14px'></p><div class='pan' style='margin-top:30px'><h3>Moon ETA simulator</h3><p class='mut'>Drag to add slugs to the crew. Teamwork is the only known way to speed up a slug.</p><input type='range' id='rg' min='0' max='6' step='0.01' value='0' aria-label='Crew size'><p style='margin:12px 0 0'><b id='rc'></b> would reach the moon in <b id='re'></b>. Snack breaks not included.</p></div></section>
+<section id='buy'><h2>How to join the slime</h2><div class="steps">
+<div class="ch"><small>Step 1</small><h3>Get a wallet</h3><p>Install <a href="https://phantom.app/" rel="noopener" style="color:var(--pink)">Phantom</a> and write your recovery phrase on paper. Never share it with anyone, including slugs.</p></div>
+<div class="ch"><small>Step 2</small><h3>Get some SOL</h3><p>Buy SOL on an exchange and send it to your wallet. Leave a little extra for network fees.</p></div>
+<div class="ch"><small>Step 3</small><h3>Swap for $SLUG</h3><p>Paste the contract address into a Solana swap like <a href="https://jup.ag/" rel="noopener" style="color:var(--pink)">Jupiter</a>. Check that the address matches the one above, then swap.</p></div></div></section>
+<section id="faq"><h2>Questions the slug has answered</h2>
+<details><summary>Is this a rug?</summary><p>Physically impossible. Slugs leave a trail, so everyone can see where we went. Usually it’s the lettuce.</p></details>
+<details><summary>Why a slug and not a snail?</summary><p>Snails have a shell. We have nothing to hide.</p></details>
+<details><summary>Wen moon?</summary><p>The moon is about 14,600 slug-years away. We recommend setting a reminder.</p></details>
+<details><summary>Is this financial advice?</summary><p>No. It’s a slug. Seriously though, memecoins are extremely volatile and you can lose everything you put in. Only spend what you can afford to lose.</p></details></section></main>
+<footer><div class="w">$SLUG is a joke token with no intrinsic value and no promise of returns. Nothing on this page is financial advice. No slugs were salted in the making of this website.</div></footer>
+<div id="toast"></div>
+<script>
+/* ===== EDIT ME =====
+   mint: paste your token contract address between the quotes
+   x:    paste your X link (or just @handle) between the quotes */
+const CONFIG={
+  mint:"",
+  x:"https://x.com/SluggishXDev"
+};
+/* ==================== */
+CONFIG.mint=CONFIG.mint.trim();
+const $=s=>document.querySelector(s),toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2800)};
+$('#ca').textContent=CONFIG.mint||'Contract address drops when the slug gets there';
+let xu=CONFIG.x.trim();if(xu.startsWith('@'))xu='https://x.com/'+xu.slice(1);else if(xu&&!/^https?:\/\//i.test(xu))xu='https://'+xu;
+['#xn','#xh'].forEach(s=>{const a=$(s);if(xu){a.href=xu;a.target='_blank';a.rel='noopener noreferrer'}else a.onclick=e=>{e.preventDefault();toast('The slug hasn’t made an X account yet. He’s working on it.')}});
+$('#cp').onclick=async()=>{if(!CONFIG.mint)return toast('No contract yet. The slug is still on the patio.');try{await navigator.clipboard.writeText(CONFIG.mint);toast('Copied. Verify it before you swap.')}catch(e){toast('Copy failed. Select the address and copy it manually.')}};
+const w='SLOW • STEADY • SLIMY • NO SALT • NO RUGS (WE LEAVE A TRAIL) • ';$('#mqi').innerHTML=`<span>${w.repeat(4)}</span><span>${w.repeat(4)}</span>`;
+const t0=Date.now();setInterval(()=>$('#mm').textContent=((Date.now()-t0)/1000*.83).toFixed(1),200);
+const lines=['DISCO MODE. The slug has been waiting for this.','The slug is dancing. Slowly.','Disco off. The slug is a little hurt.'];let n=0;
+const disco=()=>{const on=document.body.classList.toggle('disco');toast(on?lines[Math.min(n++,1)]:lines[2])};
+const B58='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+const b58=u=>{let n=0n;for(const b of u)n=n*256n+BigInt(b);let s='';while(n>0n){s=B58[Number(n%58n)]+s;n/=58n}return s};
+const sha=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
+const pick=(a,v)=>a[v%a.length];let wal=null,cur=null;
+async function hatch(seed){const h=await sha('slug:'+seed),hu=h[0]/255*360|0,acc=h[3]%5,k=h[1]%5+2;let sp='';for(let i=0;i<k;i++)sp+=`<circle cx='${40+(h[8+i]/255*120|0)}' cy='${62+(h[16+i]/255*18|0)}' r='${3+h[24+i]%5}' fill='hsl(${(hu+60)%360} 80% 38%)' opacity='.45'/>`;
+const A=['',"<g fill='#111'><rect x='153' y='2' width='23' height='18' rx='7'/><rect x='184' y='7' width='23' height='18' rx='7'/></g><path d='M176 10h8' stroke='#111' stroke-width='3'/>","<path d='M160 0l4-15 8 8 8-12 8 12 8-8 4 15z' fill='#ffd43b' stroke='#1d1238' stroke-width='3' stroke-linejoin='round'/>","<rect x='168' y='-24' width='30' height='22' fill='#1d1238'/><rect x='158' y='-4' width='50' height='6' rx='3' fill='#1d1238'/><rect x='168' y='-10' width='30' height='5' fill='#ff4fb8'/>","<path d='M172 -2l12-26 12 26z' fill='#ff4fb8' stroke='#1d1238' stroke-width='3' stroke-linejoin='round'/><circle cx='184' cy='-30' r='4' fill='#ffd43b'/>"];
+const ball=h[4]%3===0?"<circle cx='72' cy='38' r='15' fill='#cfe3ff' stroke='#1d1238' stroke-width='3'/><path d='M58 38h28M72 24v28' stroke='#1d1238' stroke-width='1.5' opacity='.5'/>":'';
+$('#lsv').innerHTML=`<svg viewBox='0 -34 220 134' role='img' aria-label='Your generated slug'><defs><linearGradient id='lg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='hsl(${hu} 95% 76%)'/><stop offset='1' stop-color='hsl(${hu} 85% 46%)'/></linearGradient></defs><path d='M8 84C6 52 52 38 104 40c52 2 84 8 98 28 8 12 0 24-18 24H22c-10 0-14-4-14-8z' fill='url(#lg)' stroke='#1d1238' stroke-width='4' stroke-linejoin='round'/>${sp}${ball}<path d='M186 52l8-34M170 48l-4-36' stroke='#1d1238' stroke-width='4' stroke-linecap='round'/><g fill='#fff' stroke='#1d1238' stroke-width='3'><circle cx='195' cy='16' r='9'/><circle cx='165' cy='11' r='9'/></g><g fill='#1d1238'><circle cx='198' cy='17' r='3.5'/><circle cx='168' cy='12' r='3.5'/></g><path d='M178 74q10 7 20-2' stroke='#1d1238' stroke-width='4' fill='none' stroke-linecap='round'/>${A[acc]}</svg>`;
+const nm=pick(['Sir','Lady','Captain','Doctor','Count','Big','Little','Professor'],h[9])+' '+pick(['Gooey','Slimy','Mushy','Glitter','Soggy','Damp','Zesty','Squelchy'],h[10])+' '+pick(['von Trail','the 3rd','McSlow','of Ohio','Jr.','the Wet','Slugsworth','O’Moist'],h[11]),r=h[6],tier=r>250?'Legendary':r>225?'Epic':r>150?'Rare':'Common',an=['Bare','Sunglasses','Crown','Top hat','Party hat'][acc]+(h[4]%3===0?' + mirrorball':'');
+$('#lnm').textContent=nm;$('#lrt').textContent=tier;$('#lac').textContent=an;cur={nm,tier};$('#lps').textContent='';
+$('#lbr').innerHTML=[['Speed',(.5+h[12]/255*4.5).toFixed(1)+' m/h',h[12]/255*100],['Salt resistance',(h[13]/255*100|0)+'%',h[13]/255*100],['Disco power',(h[14]/255*100|0)+'%',h[14]/255*100]].map(([a,b,c])=>`<div>${a}: ${b}<i><b style='width:${c|0}%'></b></i></div>`).join('');
+$('#lsh').href='https://x.com/intent/tweet?text='+encodeURIComponent(`I hatched ${nm}, a ${tier} $SLUG slug. Slow, steady, disco.`)}
+$('#lgo').onclick=()=>hatch($('#lin').value.trim()||'anonymous slug');$('#lin').onkeydown=e=>e.key==='Enter'&&$('#lgo').click();
+const prov=()=>window.phantom?.solana?.isPhantom?window.phantom.solana:window.solana?.isPhantom?window.solana:null;
+$('#lcw').onclick=async()=>{const p=prov();if(!p)return toast('Phantom not found. Install it, then reload.');try{const r=await p.connect();wal=r.publicKey.toString();$('#lin').value=wal;$('#lcw').textContent=wal.slice(0,4)+'…'+wal.slice(-4);hatch(wal)}catch(e){toast('Connection was rejected')}};
+$('#lsg').onclick=async()=>{const p=prov();if(!wal||!p)return toast('Connect Phantom first, then sign your pass.');try{const r=await p.signMessage(new TextEncoder().encode(`Slime Pass\nwallet:${wal}\nslug:${cur.nm}`),'utf8');const id=b58(await sha(b58(r.signature))).slice(0,8);$('#lps').textContent=`Slime Pass #${id} signed by ${wal.slice(0,4)}…${wal.slice(-4)}`;toast('Slime Pass signed. No funds moved.')}catch(e){toast('Signature was rejected.')}};
+const TL=[{k:'sp',u:'m/h',v:3,lo:0,hi:5,c:'#b6ff3b'},{k:'hu',u:'%',v:82,lo:40,hi:100,c:'#3aa7ff'},{k:'sa',u:'m',v:25,lo:1,hi:60,c:'#ff4fb8'}];TL.forEach(t=>t.a=Array(50).fill(t.v));
+function tick(){TL.forEach(t=>{t.v=Math.min(t.hi,Math.max(t.lo,t.v+(Math.random()-.5)*(t.hi-t.lo)*.08));if(t.k==='sa'&&Math.random()<.03)t.v=1+Math.random()*6;t.a.push(t.v);t.a.shift();const e=$('#t'+t.k);e.querySelector('b').textContent=t.v.toFixed(t.k==='sp'?2:0)+' '+t.u;const cv=e.querySelector('canvas'),d=devicePixelRatio||1,cw=cv.clientWidth,ch=cv.clientHeight;cv.width=cw*d;cv.height=ch*d;const x=cv.getContext('2d');x.scale(d,d);x.beginPath();t.a.forEach((v,i)=>{const px=i/49*cw,py=ch-3-(v-t.lo)/(t.hi-t.lo)*(ch-6);i?x.lineTo(px,py):x.moveTo(px,py)});x.strokeStyle=t.c;x.lineWidth=2.5;x.shadowColor=t.c;x.shadowBlur=8;x.lineJoin='round';x.stroke()});
+const s=TL[2].v,al=s<8;$('#tsa').classList.toggle('alert',al);$('#tst').textContent=al?'SALT ALERT: shaker detected '+s.toFixed(0)+' m away. The slug is composing himself.':TL[0].v>3.8?'Status: sprinting (relatively).':'Status: vibing at a safe, legally slug-like pace.'}
+tick();setInterval(tick,900);
+const fy=y=>y>=2?Math.round(y).toLocaleString('en')+' years':y*365>=2?Math.round(y*365)+' days':y*8766>=2?Math.round(y*8766)+' hours':Math.round(y*525960)+' minutes';
+$('#rg').oninput=()=>{const c=Math.round(10**$('#rg').value);$('#rc').textContent=c.toLocaleString('en')+(c===1?' slug':' slugs');$('#re').textContent=fy(14600/c)};$('#rg').oninput();hatch('disco slug');
+$('#slug').onclick=disco;$('#slug').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();disco()}};
+</script></body></html>
